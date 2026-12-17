@@ -11,7 +11,7 @@ on day three, and it makes "later" and "no" both easy to say.
 
 import os
 
-ENTRY = """SUBJECT \u2014 pick one:
+ENTRY = """SUBJECT — pick one:
 1. {{firstName}}, idea for {{company}}
 2. Saw {{trigger}} at {{company}}
 3. How {{peer}} fixed {{pain}}
@@ -19,16 +19,16 @@ ENTRY = """SUBJECT \u2014 pick one:
 
 Hi {{firstName}},
 
-Saw {{trigger: launch / hire / post / expansion}} at {{company}} \u2014 congrats. Teams at that stage usually tell us {{pain}} starts eating {{time or money}} before anyone owns it.
+Saw {{trigger: launch / hire / post / expansion}} at {{company}} — congrats. Teams at that stage usually tell us {{pain}} starts eating {{time or money}} before anyone owns it.
 
-We help {{team type}} get {{outcome}} without {{usual trade-off}} \u2014 how: {{mechanism, five words max}}. {{Peer company}} used us to {{result with number}} in {{timeframe}}, and setup took {{effort, e.g. one afternoon}}.
+We help {{team type}} get {{outcome}} without {{usual trade-off}} — how: {{mechanism, five words max}}. {{Peer company}} used us to {{result with number}} in {{timeframe}}, and setup took {{effort, e.g. one afternoon}}.
 
-Worth a look? Reply "send" and I'll share the 2-minute breakdown for {{company}} \u2014 no call, no deck, no homework.
+Worth a look? Reply "send" and I'll share the 2-minute breakdown for {{company}} — no call, no deck, no homework.
 
-\u2014 {{yourName}}
+— {{yourName}}
 
 FOLLOW-UP (day 3, same thread):
-Bumping this once in case it got buried. If the timing is off, reply "later" and I will check back next quarter; if it is a no, say so and I will close the loop. Either reply genuinely helps \u2014 thanks."""
+One bump in case this got buried. Timing off? reply "later" and I will check back next quarter; if it is a no, say so and I will close the loop. Either reply genuinely helps — thanks."""
 
 assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
 assert ENTRY.count("Reply") == 1  # one call to action, no second ask
