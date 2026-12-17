@@ -14,8 +14,8 @@ import os
 ENTRY = """SUBJECT \u2014 pick one:
 1. {{firstName}}, idea for {{company}}
 2. Saw {{trigger}} at {{company}}
-3. How {{peer}} cut {{pain}}
-4. {{outcome}}, minus {{trade-off}}?
+3. How {{peer}} fixed {{pain}}
+4. {{outcome}} without {{trade-off}}?
 
 Hi {{firstName}},
 
@@ -23,12 +23,12 @@ Saw {{trigger: launch / hire / post / expansion}} at {{company}} \u2014 congrats
 
 We help {{team type}} get {{outcome}} without {{usual trade-off}} \u2014 how: {{mechanism, five words max}}. {{Peer company}} used us to {{result with number}} in {{timeframe}}, and setup took {{effort, e.g. one afternoon}}.
 
-Worth a look? Reply "send" and I'll share the 2-minute breakdown for {{company}} \u2014 no call, no deck.
+Worth a look? Reply "send" and I'll share the 2-minute breakdown for {{company}} \u2014 no call, no deck, no homework.
 
 \u2014 {{yourName}}
 
 FOLLOW-UP (day 3, same thread):
-Floating this up in case it got buried. If the timing is off, reply "later" and I will check back next quarter; if it is a no, say so and I will close the loop. Either reply genuinely helps \u2014 thanks."""
+Bumping this once in case it got buried. If the timing is off, reply "later" and I will check back next quarter; if it is a no, say so and I will close the loop. Either reply genuinely helps \u2014 thanks."""
 
 assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
 assert ENTRY.count("Reply") == 1  # one call to action, no second ask
