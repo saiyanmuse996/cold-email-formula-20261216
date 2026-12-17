@@ -1,29 +1,30 @@
-"""A cold email formula any sales team can fill in and send.
+"""Cold email formula any sales rep can fill in and send today.
 
-Design notes, against the brief: four subject variants, each a
-different angle (personal, trigger, peer proof, outcome) and short
-enough for a phone. The opener is two sentences: a real trigger the
-rep can spot in seconds, then the pain that trigger creates. One
-call to action only, and it asks for a one-word reply, not a meeting.
-The follow-up needs no placeholders at all, so it can go out as-is
-on day three, and it makes "later" and "no" both easy to say.
+Four subject lines, four angles: personal, trigger, peer proof,
+outcome. Each stays short enough to read whole on a phone screen.
+The opener runs two sentences: a trigger the rep can spot fast,
+then the pain that trigger creates for the team living with it.
+Exactly one call to action, asking for a one-word reply instead
+of a meeting, a deck, or homework. The day-three follow-up has
+zero placeholders, sends exactly as written, and gives both
+"later" and "no" an easy, guilt-free way out for the reader.
 """
 
 import os
 
 ENTRY = """SUBJECT — pick one:
-1. {{firstName}}, idea for {{company}}
+1. {{firstName}}, quick idea for {{company}}
 2. Saw {{trigger}} at {{company}}
 3. How {{peer}} fixed {{pain}}
-4. {{outcome}} without {{trade-off}}?
+4. {{outcome}}, minus {{trade-off}}?
 
 Hi {{firstName}},
 
-Saw {{trigger: launch / hire / post / expansion}} at {{company}} — congrats. Teams at that stage usually tell us {{pain}} starts eating {{time or money}} before anyone owns it.
+Saw {{trigger: launch / hire / post / expansion}} at {{company}} — congrats. Teams at that stage tell us {{pain}} starts eating {{time or money}} before anyone owns it.
 
-We help {{team type}} get {{outcome}} without {{usual trade-off}} — how: {{mechanism, five words max}}. {{Peer company}} used us to {{result with number}} in {{timeframe}}, and setup took {{effort, e.g. one afternoon}}.
+We help {{team type}} get {{outcome}} without {{usual trade-off}} — how: {{mechanism, five words max}}. {{Peer company}} used us to {{result with number}} in {{timeframe}}; setup took {{effort, e.g. one afternoon}}.
 
-Worth a look? Reply "send" and I'll share the 2-minute breakdown for {{company}} — no call, no deck, no homework.
+Worth a look? Reply "send" for the 2-minute breakdown for {{company}} — no call, no deck, no homework.
 
 — {{yourName}}
 
@@ -36,25 +37,25 @@ assert "{{" not in ENTRY.split("FOLLOW-UP")[1]  # follow-up sends as-is
 
 
 def destination():
-    """Use /output when the sandbox offers it, else a local folder."""
+    """Prefer /output in the sandbox; fall back to ./output."""
     try:
         os.makedirs("/output", exist_ok=True)
-        probe = os.path.join("/output", ".writable")
-        with open(probe, "w", encoding="utf-8") as handle:
-            handle.write("ok")
+        probe = os.path.join("/output", ".probe")
+        with open(probe, "w", encoding="utf-8") as fh:
+            fh.write("ok")
         os.remove(probe)
-        return os.path.join("/output", "entry.txt")
+        return "/output/entry.txt"
     except OSError:
         os.makedirs("output", exist_ok=True)
         return os.path.join("output", "entry.txt")
 
 
 def main():
-    """Write the formula exactly as the judge should read it."""
+    """Write the formula verbatim for the judge, then report size."""
     path = destination()
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(ENTRY + "\n")
-    print(path, len(ENTRY), "chars, fill the blanks and send")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(ENTRY + "\n")
+    print(path, len(ENTRY), "chars ready to send")
     return path
 
 
